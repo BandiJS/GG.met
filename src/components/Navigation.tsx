@@ -59,8 +59,17 @@ const Navigation = ({ onTranslate, isTranslating = false, isTranslated = false }
             )}
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          {/* Mobile: Burger menu and translation button side by side */}
+          <div className="md:hidden flex items-center gap-2">
+            {/* Translation Button always visible on mobile */}
+            {onTranslate && (
+              <TranslationButton 
+                onTranslate={onTranslate} 
+                isTranslating={isTranslating}
+                isTranslated={isTranslated}
+              />
+            )}
+            {/* Burger Menu */}
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" className="text-white">
@@ -72,7 +81,6 @@ const Navigation = ({ onTranslate, isTranslating = false, isTranslated = false }
                 <SheetHeader>
                   <SheetTitle className="text-left text-white">Navigation</SheetTitle>
                 </SheetHeader>
-                
                 <div className="mt-8 flex flex-col space-y-4">
                   {navigationItems.map((item) => (
                     <Link key={item.path} to={item.path} onClick={closeMenu}>
@@ -84,16 +92,6 @@ const Navigation = ({ onTranslate, isTranslating = false, isTranslated = false }
                       </Button>
                     </Link>
                   ))}
-                  
-                  {onTranslate && (
-                    <div className="pt-4 border-t border-glass-border">
-                      <TranslationButton 
-                        onTranslate={onTranslate} 
-                        isTranslating={isTranslating}
-                        isTranslated={isTranslated}
-                      />
-                    </div>
-                  )}
                 </div>
               </SheetContent>
             </Sheet>

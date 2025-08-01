@@ -136,6 +136,7 @@ const reverseTranslations: Record<string, string> = Object.fromEntries(
 // Translate English -> Arabic
 export const translateText = (text: string): string => {
   const cleaned = text.trim().toLowerCase();
+
   const match = Object.entries(translations).find(
     ([key]) => key.trim().toLowerCase() === cleaned
   );

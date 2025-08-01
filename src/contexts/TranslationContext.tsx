@@ -27,6 +27,18 @@ export const TranslationProvider = ({ children }: TranslationProviderProps) => {
   const [isTranslating, setIsTranslating] = useState(false);
   const [originalTexts, setOriginalTexts] = useState<Map<string, string>>(new Map());
 
+  // Helper to generate a unique key for a node (for storing original text)
+  const getNodeKey = (node: Node) => {
+    if (node.parentElement && node.parentElement.hasAttribute('data-translation-key')) {
+      return node.parentElement.getAttribute('data-translation-key')!;
+    }
+    const key = Math.random().toString(36).substr(2, 9);
+    if (node.parentElement) {
+      node.parentElement.setAttribute('data-translation-key', key);
+    }
+    return key;
+  };
+
   const translateElementsRecursively = async (element: Element, isReverse = false) => {
     // Skip script, style, and other non-text elements
     if (element.tagName === 'SCRIPT' || element.tagName === 'STYLE' || element.tagName === 'NOSCRIPT') {
@@ -36,30 +48,40 @@ export const TranslationProvider = ({ children }: TranslationProviderProps) => {
     // Process text nodes
     for (let i = 0; i < element.childNodes.length; i++) {
       const node = element.childNodes[i];
-      
+
       if (node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) {
         const currentText = node.textContent.trim();
-        
+
         // Skip if text is too short or contains only symbols/numbers
         if (currentText.length < 2 || /^[^\w\s]*$/.test(currentText)) {
           continue;
         }
 
         try {
-          const translatedText = isReverse 
-            ? reverseTranslateText(currentText)
-            : translateText(currentText);
-          
+          const translatedText = isReverse
+            ? await reverseTranslateText(currentText)
+            : await translateText(currentText);
+
           // Only update if translation is different
           if (translatedText !== currentText) {
-            // Store original text for restoration
-            const nodeId = `text-${Date.now()}-${Math.random()}`;
+            const nodeKey = getNodeKey(node);
             if (!isReverse) {
-              setOriginalTexts(prev => new Map(prev.set(nodeId, currentText)));
+              setOriginalTexts(prev => {
+                const newMap = new Map(prev);
+                if (!newMap.has(nodeKey)) {
+                  newMap.set(nodeKey, currentText);
+                }
+                return newMap;
+              });
             }
-            
             // Replace the text
             node.textContent = translatedText;
+          } else if (isReverse) {
+            // Restore original text if available
+            const nodeKey = getNodeKey(node);
+            if (originalTexts.has(nodeKey)) {
+              node.textContent = originalTexts.get(nodeKey)!;
+            }
           }
         } catch (error) {
           console.error('Failed to translate text:', currentText, error);
@@ -77,18 +99,17 @@ export const TranslationProvider = ({ children }: TranslationProviderProps) => {
     if (isTranslating) return;
 
     setIsTranslating(true);
-    
+
     try {
       // Get all text elements on the page
       const mainContent = document.querySelector('main') || document.body;
-      
+
       if (isTranslated) {
-        // Reset to English
+        // Reverse translation (back to original)
         await translateElementsRecursively(mainContent, true);
         setIsTranslated(false);
-        setOriginalTexts(new Map());
       } else {
-        // Translate to Arabic
+        // Translate to target language
         await translateElementsRecursively(mainContent, false);
         setIsTranslated(true);
       }
