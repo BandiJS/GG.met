@@ -52,7 +52,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen relative">
+    <div className="min-h-screen relative textured-bg">
       {/* Background Image */}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
@@ -61,8 +61,9 @@ const Contact = () => {
         }}
       />
       
-      {/* Dark Overlay */}
+      {/* Enhanced Dark Overlay with Mist Effect */}
       <div className="absolute inset-0 z-10 bg-hero-overlay" />
+      <div className="absolute inset-0 z-10 mist-drift" />
       
       {/* Navigation */}
       <Navigation onTranslate={handleTranslate} isTranslating={isTranslating} isTranslated={isTranslated} />
@@ -73,19 +74,22 @@ const Contact = () => {
           <div className="max-w-6xl mx-auto">
             {/* Header */}
             <div className="text-center mb-16">
-              <h1 className="text-6xl md:text-7xl font-bold text-primary-foreground mb-6">
-                CONTACT
-              </h1>
-              <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
-            
+              <div className="rune-glow mb-8">
+                <h1 className="text-6xl md:text-7xl font-bold text-primary-foreground mb-4 tracking-tight">
+                  CONTACT
+                </h1>
+                <div className="w-24 h-1 mx-auto bg-gradient-to-r from-transparent via-accent to-transparent opacity-60"></div>
+              </div>
+              <p className="text-xl text-primary-foreground/90 max-w-3xl mx-auto leading-relaxed">
+                Reach out through the shadows and share your thoughts about The Other Side. Whether you seek answers or wish to share your own tales, we are here to listen.
               </p>
             </div>
             
             {/* Contact Content */}
             <div className="grid md:grid-cols-2 gap-12">
               {/* Contact Form */}
-              <Card className="bg-glass-bg border-glass-border backdrop-blur-glass p-8 shadow-glass">
-                <h2 className="text-3xl font-bold text-primary-foreground mb-6">
+              <div className="stone-panel">
+                <h2 className="text-3xl font-bold text-primary-foreground mb-6 font-['Cinzel']">
                   Send a Message
                 </h2>
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -100,7 +104,7 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 bg-glass-bg/50 border border-glass-border rounded-lg text-primary-foreground placeholder-primary-foreground/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+                      className="w-full px-4 py-3 bg-card/50 border border-border rounded-lg text-primary-foreground placeholder-primary-foreground/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition-all duration-300"
                       placeholder="Your name"
                     />
                   </div>
@@ -116,7 +120,7 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 bg-glass-bg/50 border border-glass-border rounded-lg text-primary-foreground placeholder-primary-foreground/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+                      className="w-full px-4 py-3 bg-card/50 border border-border rounded-lg text-primary-foreground placeholder-primary-foreground/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition-all duration-300"
                       placeholder="your.email@example.com"
                     />
                   </div>
@@ -132,7 +136,7 @@ const Contact = () => {
                       value={formData.subject}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 bg-glass-bg/50 border border-glass-border rounded-lg text-primary-foreground placeholder-primary-foreground/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+                      className="w-full px-4 py-3 bg-card/50 border border-border rounded-lg text-primary-foreground placeholder-primary-foreground/40 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition-all duration-300"
                       placeholder="Subject of your message"
                     />
                   </div>
@@ -153,21 +157,21 @@ const Contact = () => {
                     />
                   </div>
                   
-                  <Button type="submit" variant="hero" className="w-full">
+                  <button type="submit" className="gothic-button w-full flex items-center justify-center">
                     <Send className="w-4 h-4 mr-2" />
                     Send Message
-                  </Button>
+                  </button>
                 </form>
-              </Card>
+              </div>
               
               {/* Contact Information */}
               <div className="space-y-8">
-                <Card className="bg-glass-bg border-glass-border backdrop-blur-glass p-8 shadow-glass">
-                  <h2 className="text-3xl font-bold text-primary-foreground mb-6">
+                <div className="stone-panel">
+                  <h2 className="text-3xl font-bold text-primary-foreground mb-6 font-['Cinzel']">
                     Get in Touch
                   </h2>
-                  <p className="text-primary-foreground/80 leading-relaxed mb-8">
-                    Whether you seek answers, wish to share your thoughts, we're here to listen.
+                  <p className="text-primary-foreground/90 leading-relaxed mb-8 text-lg">
+                    Whether you seek answers to the mysteries of The Other Side or wish to share your own tales from the shadows, we are here to listen and respond through the ancient channels of communication.
                   </p>
                   
                   <div className="space-y-6">
@@ -201,16 +205,16 @@ const Contact = () => {
                       </div>
                     </div>
                   </div>
-                </Card>
+                </div>
                 
-                <Card className="bg-glass-bg border-glass-border backdrop-blur-glass p-8 shadow-glass">
-                  <h3 className="text-2xl font-bold text-primary-foreground mb-4">
+                <div className="gothic-card p-8">
+                  <h3 className="text-2xl font-bold text-primary-foreground mb-4 font-['Cinzel']">
                     Response Time
                   </h3>
-                  <p className="text-primary-foreground/80 leading-relaxed">
-                    Messages sent through the shadows typically receive a response within 24-48 hours. For urgent matters, the darkness responds more swiftly.
+                  <p className="text-primary-foreground/90 leading-relaxed text-lg">
+                    Messages sent through the shadows typically receive a response within 24-48 hours. For urgent matters that require immediate attention, the darkness responds more swiftly through the ancient channels.
                   </p>
-                </Card>
+                </div>
               </div>
             </div>
           </div>

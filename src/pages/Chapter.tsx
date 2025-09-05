@@ -152,7 +152,7 @@ const Chapter = () => {
   }
 
   return (
-    <div className="min-h-screen relative">
+    <div className="min-h-screen relative textured-bg">
       {/* Background Image */}
       <div 
         className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat"
@@ -161,8 +161,9 @@ const Chapter = () => {
         }}
       />
       
-      {/* Dark Overlay */}
+      {/* Enhanced Dark Overlay with Mist Effect */}
       <div className="fixed inset-0 z-10 bg-hero-overlay/90" />
+      <div className="fixed inset-0 z-10 mist-drift" />
       
       {/* Reading Progress Bar */}
       <div className="fixed top-0 left-0 w-full h-1 z-50 bg-primary/20">
@@ -259,22 +260,26 @@ const Chapter = () => {
             
             {/* Chapter Header */}
             <div className="text-center mb-16">
-              <div className="flex items-center justify-center gap-2 mb-4">
-                <BookOpen className="w-5 h-5 text-primary/60" />
-                <span className="text-primary/60 font-medium">Chapter {effectiveChapterNumber}</span>
+              <div className="rune-glow mb-8">
+                <div className="flex items-center justify-center gap-2 mb-4">
+                  <BookOpen className="w-5 h-5 text-accent/60" />
+                  <span className="text-accent/60 font-medium font-['Cinzel']">Chapter {effectiveChapterNumber}</span>
+                </div>
+                
+                <h1 className="text-5xl md:text-7xl font-bold text-primary-foreground mb-4 tracking-tight font-['Cinzel']">
+                  {currentChapter.title}
+                </h1>
+                
+                {currentChapter.subtitle && (
+                  <h2 className="text-xl md:text-2xl text-primary-foreground/80 font-light mb-6 font-['Cinzel']">
+                    {currentChapter.subtitle}
+                  </h2>
+                )}
+                
+                <div className="w-32 h-1 mx-auto bg-gradient-to-r from-transparent via-accent to-transparent opacity-60"></div>
               </div>
               
-              <h1 className="text-5xl md:text-7xl font-bold text-primary-foreground mb-4 tracking-tight">
-                {currentChapter.title}
-              </h1>
-              
-              {currentChapter.subtitle && (
-                <h2 className="text-xl md:text-2xl text-primary-foreground/70 font-light mb-6">
-                  {currentChapter.subtitle}
-                </h2>
-              )}
-              
-              <div className="flex items-center justify-center gap-6 text-sm text-primary-foreground/60">
+              <div className="flex items-center justify-center gap-6 text-sm text-primary-foreground/70">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4" />
                   {currentChapter.readingTime}
@@ -330,60 +335,58 @@ const Chapter = () => {
             </div>
             
             {/* Chapter Content */}
-            <Card className="bg-card/20 backdrop-blur-sm border-border/50 shadow-2xl">
-              <div className="p-8 md:p-16">
-                <div className="prose prose-lg prose-invert max-w-none">
-                  {currentChapter.content.split('\n\n').map((paragraph, index) => (
-                    <p 
-                      key={index} 
-                      className="text-primary-foreground/90 leading-relaxed mb-8 "
-                      style={{ 
-                        fontSize: `${fontSize}px`,
-                        lineHeight: '1.8'
-                      }}
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
+            <div className="parchment p-8 md:p-16 shadow-2xl">
+              <div className="prose prose-lg prose-invert max-w-none">
+                {currentChapter.content.split('\n\n').map((paragraph, index) => (
+                  <p 
+                    key={index} 
+                    className="text-primary-foreground/90 leading-relaxed mb-8 font-['Cinzel']"
+                    style={{ 
+                      fontSize: `${fontSize}px`,
+                      lineHeight: '1.8'
+                    }}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               </div>
-            </Card>
+            </div>
 
             {/* Navigation between chapters */}
             <div className="flex justify-between items-center mt-16">
               <div>
                 {parseInt(effectiveChapterNumber!) > 1 && (
                   <Link to={`/chapter/${parseInt(effectiveChapterNumber!) - 1}`}>
-                    <Button variant="hero" size="lg" className="flex items-center gap-3">
+                    <button className="gothic-button flex items-center gap-3">
                       <ArrowLeft className="w-5 h-5" />
                       <div className="text-left">
                         <div className="text-sm opacity-75">Previous</div>
                         <div>Chapter {parseInt(effectiveChapterNumber!) - 1}</div>
                       </div>
-                    </Button>
+                    </button>
                   </Link>
                 )}
               </div>
               
               <div className="text-center">
                 <Link to="/book">
-                  <Button variant="glass" size="lg" className="flex items-center gap-2">
+                  <button className="px-6 py-3 text-primary-foreground/80 hover:text-primary-foreground border border-accent/50 hover:border-accent rounded-lg text-lg font-medium transition-all duration-300 hover:bg-accent/10 flex items-center gap-2">
                     <BookOpen className="w-5 h-5" />
                     Back to Book
-                  </Button>
+                  </button>
                 </Link>
               </div>
               
               <div>
                 {parseInt(effectiveChapterNumber!) < Object.keys(chapters).length && (
                   <Link to={`/chapter/${parseInt(effectiveChapterNumber!) + 1}`}>
-                    <Button variant="hero" size="lg" className="flex items-center gap-3">
+                    <button className="gothic-button flex items-center gap-3">
                       <div className="text-right">
                         <div className="text-sm opacity-75">Next</div>
                         <div>Chapter {parseInt(effectiveChapterNumber!) + 1}</div>
                       </div>
                       <ArrowRight className="w-5 h-5" />
-                    </Button>
+                    </button>
                   </Link>
                 )}
               </div>

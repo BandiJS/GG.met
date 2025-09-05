@@ -27,8 +27,8 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen relative">
-      {/* Background Image */}
+    <div className="min-h-screen relative textured-bg">
+      {/* Background Image with Enhanced Overlay */}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
         style={{
@@ -36,41 +36,57 @@ const Index = () => {
         }}
       />
       
-      {/* Dark Overlay */}
+      {/* Enhanced Dark Overlay with Mist Effect */}
       <div className="absolute inset-0 z-10 bg-hero-overlay" />
+      <div className="absolute inset-0 z-10 mist-drift" />
       
       {/* Navigation */}
       <Navigation onTranslate={handleTranslate} isTranslating={isTranslating} isTranslated={isTranslated} />
       
       {/* Main Content */}
       <main>
-      
-      {/* Hero Content */}
-      <div className="relative z-20 min-h-screen flex items-center justify-center">
-        <div className="container mx-auto px-6 text-center">
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-6xl md:text-8xl font-bold text-primary-foreground mb-8 tracking-tight">
-              THE OTHER SIDE 
-            </h1>
-            <p className="text-xl md:text-2xl text-primary-foreground/80 mb-12 max-w-2xl mx-auto leading-relaxed">
-            
-            </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-       <a href="/book" className="px-6 py-3 text-white bg-black hover:bg-gray-800 rounded-lg text-lg font-semibold shadow">
-  Enter the Other Side
-</a>
-
-
-
-              {/* <Button variant="glass" size="lg">
-                Discover More
-              </Button> */}
+        {/* Hero Content */}
+        <div className="relative z-20 min-h-screen flex items-center justify-center">
+          <div className="container mx-auto px-6 text-center">
+            <div className="max-w-4xl mx-auto">
+              {/* Main Title with Rune Glow Effect */}
+              <div className="rune-glow mb-8">
+                <h1 className="text-6xl md:text-8xl font-bold text-primary-foreground mb-4 tracking-tight torch-flicker">
+                  THE OTHER SIDE
+                </h1>
+                <div className="w-24 h-1 mx-auto bg-gradient-to-r from-transparent via-accent to-transparent opacity-60"></div>
+              </div>
+              
+              {/* Subtitle with Enhanced Styling */}
+              <p className="text-xl md:text-2xl text-primary-foreground/90 mb-12 max-w-2xl mx-auto leading-relaxed font-medium">
+                Enter a realm where shadows dance with ancient magic, and every step leads deeper into the mysteries of the unknown.
+              </p>
+              
+              {/* Call to Action Buttons */}
+              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a 
+                  href="/book" 
+                  className="gothic-button text-lg px-8 py-4 min-w-[200px]"
+                >
+                  Enter the Other Side
+                </a>
+                <a 
+                  href="/characters" 
+                  className="px-6 py-3 text-primary-foreground/80 hover:text-primary-foreground border border-accent/50 hover:border-accent rounded-lg text-lg font-medium transition-all duration-300 hover:bg-accent/10"
+                >
+                  Meet the Characters
+                </a>
+              </div>
+              
+              {/* Decorative Elements */}
+              <div className="mt-16 flex justify-center space-x-8 opacity-40">
+                <div className="w-8 h-8 border border-accent/30 rotate-45"></div>
+                <div className="w-6 h-6 border border-accent/20 rotate-45"></div>
+                <div className="w-4 h-4 border border-accent/10 rotate-45"></div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      
-      
       </main>
     </div>
   );
